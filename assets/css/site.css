@@ -528,3 +528,11 @@ h3.dir + .text p:first-child { margin-top: 10px; }
   .page-research .project { grid-template-columns: 1fr; gap: 14px; }
   .project .pic { max-width: 240px; }
 }
+
+/* Bio: dated overview */
+.text.bio p:first-child { margin-top: 0; }
+.path { display: grid; grid-template-columns: 130px 1fr; gap: 14px 24px; margin: 18px 0 0; line-height: 1.45; }
+.path dt { color: var(--ink-3); font-size: .94rem; padding-top: 2px; }
+.path dd { margin: 0; color: var(--ink-2); }
+.path strong { display: block; font: 600 1.08rem/1.4 var(--serif); color: var(--ink); }
+@media (max-width: 480px) { .path { grid-template-columns: 1fr; gap: 0; } .path dd { margin-bottom: 14px; } }
