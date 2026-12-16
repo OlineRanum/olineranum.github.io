@@ -1,67 +1,108 @@
-- title: "Machine Translation for Sign Languages accepted for publication in the Annual Review of Linguistics, Volume 13"
-  date: "2026-10-07"
-  url: "https://arxiv.org/abs/2610.00881"
+# title: shown on Home and News. url: the site's own post where there is one
+# note, links: shown on the News page only (both optional)
 
-- title: "Beyond BLEU: A Case for Redefining Sign Language Translation Benchmarks accepted at WACV 2027"
+- title: "Beyond BLEU accepted at WACV 2027"
   date: "2026-10-15"
-  url: "https://olineranum.github.io/beyondBLEU/"
+  url: "/posts/beyondbleu/"
+  note: "Higher BLEU-4 scores are not on their own evidence that a model understands signing better. We propose scoring how much of the content a translation preserves."
+  links:
+    - ["Paper", "https://arxiv.org/abs/2609.03734"]
+    - ["Project page", "https://olineranum.github.io/beyondBLEU/"]
 
-- title: "BackTranslation2.0: A Linguistically Motivated Metric to Assess Sign Language Production accepted at ECCV 2026"
+- title: "Machine Translation for Sign Languages accepted in the Annual Review of Linguistics"
+  date: "2026-10-07"
+  url: "/posts/mt-sign-languages/"
+  note: "A joint review of sign language recognition, translation and production, including the linguistics and the ethics of data and community involvement."
+  links:
+    - ["Paper", "https://arxiv.org/abs/2610.00881"]
+
+- title: "BackTranslation2.0 accepted at ECCV 2026"
   date: "2026-06-17"
-  url: "https://cogvis-cvssp.github.io/BackTranslation2/"
+  url: "/posts/backtranslation2/"
+  note: "A metric for generated signing that scores grammar, phonology, motion and fidelity separately. Led by Oliver Cory."
+  links:
+    - ["Paper", "https://arxiv.org/abs/2606.28673"]
+    - ["Project page", "https://cogvis-cvssp.github.io/BackTranslation2/"]
 
-- title: "SignGPT and the Visual Language Toolkit accepted at LREC 2026 Sign Language Workshop"
+- title: "What's the Point? available on arXiv"
+  date: "2026-06-06"
+  url: "/posts/whatsthepoint/"
+  note: "Even a strong recognition model for British Sign Language misses almost all pointing signs, which people use to refer to someone or something. We add a model that finds them and tracks what they refer to."
+  links:
+    - ["Paper", "https://arxiv.org/abs/2606.08056"]
+    - ["Project page", "https://olineranum.github.io/WhatsThePoint/"]
+
+- title: "SignGPT and the Visual Language Toolkit accepted at the LREC 2026 sign language workshop"
   date: "2026-05-16"
   url: "/posts/signgpt/"
+  note: "Existing sign language models, data processing and metrics in one Python package."
+  links:
+    - ["Paper", "https://www.sign-lang.uni-hamburg.de/lrec/pub/26026.pdf"]
+    - ["Project page", "/SignGPT/"]
 
-- title: "What's the Point? — project page published for upcoming paper on spatial indexing in BSL"
-  date: "2026-03-01"
-  url: "https://olineranum.github.io/WhatsThePoint/"
-
-- title: "Awarded the FNWI Faculty of Science Master's Thesis Prize 2025 — '3D Awareness, Geometry & Linguistics in Neural Sign Language Representations'"
+- title: "Master's Thesis Prize 2025, Faculty of Science, University of Amsterdam"
   date: "2025-10-01"
   url: "https://student.uva.nl/en/articles/2025-winners-faculty-of-science-master-s-thesis-prize-2025-announced"
+  note: "For the thesis 3D Awareness, Geometry & Linguistics in Neural Sign Language Representations."
+  links:
+    - ["Thesis", "https://scripties.uba.uva.nl/search?id=record_55278"]
 
-- title: "Started PhD and RA position at CVSSP, University of Surrey, on Global Talent Visa"
+- title: "Started as PhD researcher and research assistant at CVSSP, University of Surrey"
   date: "2025-09-01"
   url: "https://www.surrey.ac.uk/people/oline-ranum"
 
-- title: "Received the Amsterdam AI Thesis Award for best AI thesis in Amsterdam"
+- title: "Talk That Science podcast: AI for Sign Language"
+  date: "2025-06-06"
+  url: "https://web.archive.org/web/20260314094528/https://www.echobox.radio/shows/talk-that-science"
+  note: "Guest on episode 35, Echobox Radio."
+
+- title: "Amsterdam AI Thesis Award 2024"
   date: "2024-12-01"
   url: "/posts/amsterdam-ai-thesis-award/"
+  note: "For the same master's thesis."
 
 - title: "Started as researcher at SignLab Amsterdam, University of Amsterdam"
   date: "2024-09-01"
-  url:
 
-- title: "Graduated MSc AI with Cum Laude and ELLIS Honours — Thesis GP 9.5"
+- title: "Graduated from the MSc Artificial Intelligence, University of Amsterdam"
   date: "2024-08-31"
   url: "/posts/msc-graduation/"
+  note: "Cum laude, with ELLIS Honours."
 
-- title: "NGT200: Geometric Multi-View Isolated Sign Recognition accepted at ICML 2024 Workshop on Geometry-grounded Representation Learning"
+- title: "NGT200 accepted at an ICML 2024 workshop"
   date: "2024-06-19"
-  url: "https://openreview.net/forum?id=idkNzTC67X"
+  url: "/posts/ngt200/"
+  note: "A dataset for testing how well models recognise signs from different angles."
+  links:
+    - ["Paper", "https://openreview.net/forum?id=idkNzTC67X"]
+    - ["Project page", "https://olineranum.github.io/GMVISR/"]
 
-- title: "3D-LEX v1.0 published at LREC-COLING 2024 Sign Language Workshop"
+- title: "3D-LEX published at the LREC-COLING 2024 sign language workshop"
   date: "2024-05-25"
-  url: "https://aclanthology.org/2024.signlang-1.33/"
+  url: "/posts/3DLEX/"
+  note: "2,000 signs from American Sign Language and Sign Language of the Netherlands, captured in 3D."
+  links:
+    - ["Paper", "https://aclanthology.org/2024.signlang-1.33/"]
+    - ["Project page", "https://olineranum.github.io/SAPA/"]
 
-- title: "Graduated from the ELLIS Amsterdam MSc Honours Programme"
-  date: "2024-06-01"
-  url: "/posts/ellis-honours/"
-
-- title: "Reproducibility study of 'Joint Multisided Exposure Fairness for Recommendation' accepted at ReScience / MLRC 2023"
+- title: "Reproducibility study accepted in the ML Reproducibility Challenge 2022"
   date: "2023-07-31"
-  url: "https://openreview.net/forum?id=A0Sjs3IJWb-"
+  url: "/posts/mlrc2023/"
+  note: "On Joint Multisided Exposure Fairness for Recommendation."
+  links:
+    - ["Paper", "https://openreview.net/forum?id=A0Sjs3IJWb-"]
 
-- title: "Started MSc in AI at University of Amsterdam"
+- title: "Started the MSc Artificial Intelligence, University of Amsterdam"
   date: "2022-09-01"
-  url:
 
-- title: "Fiber detector paper published in Nuclear Instruments and Methods in Physics Research Section A"
+- title: "Fiber detector paper published in Nuclear Instruments and Methods in Physics Research A"
   date: "2022-03-01"
-  url: "https://doi.org/10.1016/j.nima.2021.166275"
+  url: "/posts/cern-fiber-detector/"
+  note: "A detector for monitoring positronium, from my time at the AEgIS experiment at CERN."
+  links:
+    - ["Paper", "https://doi.org/10.1016/j.nima.2021.166275"]
 
-- title: "DeepSign AS awarded 1M NOK from the Research Council of Norway"
+- title: "DeepSign AS awarded 1M NOK by the Research Council of Norway"
   date: "2021-06-01"
   url: "https://prosjektbanken.forskningsradet.no/project/FORISS/327456"
+  note: "A start-up working on machine translation for Norwegian Sign Language."

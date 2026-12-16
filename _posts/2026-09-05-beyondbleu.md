@@ -1,6 +1,6 @@
 ---
 title: 'Beyond BLEU: A Case for Redefining Sign Language Translation Benchmarks'
-date: 2026-09-05
+date: 2026-10-15
 permalink: /posts/beyondbleu/
 tags:
   - Beyond BLEU

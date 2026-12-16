@@ -1,9 +1,9 @@
 ---
-layout: archive
+layout: research
 permalink: /blog/
 title: "News"
-lede: "Papers, projects, and milestones."
-description: "News and publications from Oline Ranum — sign language processing research, conference papers, media coverage, and project updates."
+lede: "New papers, and a few milestones along the way."
+description: "News from Oline Ranum: sign language processing papers, awards, positions and media."
 redirect_from:
   - /wordpress/blog-posts/
 ---
@@ -13,30 +13,21 @@ redirect_from:
 <!-- News items come from _data/small_news.yml -->
 {% assign news = site.data.small_news | sort: "date" | reverse %}
 {% assign years = news | group_by_exp: "item", "item.date | slice: 0, 4" %}
-<section style="padding-top: 0">
-  {% for year in years %}
-    <div class="year">
-      <h2>{{ year.name }}</h2>
-      <ul class="timeline">
-        {% for item in year.items %}
-          <li>
-            <time datetime="{{ item.date }}">{{ item.date | date: "%b" }}</time>
-            <div>{% if item.url and item.url != "" %}<a href="{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</div>
-          </li>
-        {% endfor %}
-      </ul>
-    </div>
-  {% endfor %}
-</section>
-
-<section id="posts">
-  <div class="section-head"><h2>Posts</h2></div>
-  <ul class="post-list">
-    {% for post in site.posts %}
+{% for year in years %}
+<section class="news-year">
+  <h2>{{ year.name }}</h2>
+  <ul>
+    {% for item in year.items %}
+      {% assign first = item.url | slice: 0, 1 %}
       <li>
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
-        <a href="{{ base_path }}{{ post.url }}">{{ post.title }}</a>
-      </li>
+        <time datetime="{{ item.date }}">{{ item.date | date: "%b" }}</time>
+        <div>
+          <strong>{% if item.url and item.url != "" %}<a href="{% if first == "/" %}{{ base_path }}{% endif %}{{ item.url }}">{{ item.title }}</a>{% else %}{{ item.title }}{% endif %}</strong>
+          {% if item.note %}<p>{{ item.note }}</p>{% endif %}
+          {% if item.links %}<p class="links-inline">{% for l in item.links %}{% assign lf = l[1] | slice: 0, 1 %}<a href="{% if lf == "/" %}{{ base_path }}{% endif %}{{ l[1] }}">{{ l[0] }}</a>{% endfor %}</p>{% endif %}
+        </div>
+              </li>
     {% endfor %}
   </ul>
 </section>
+{% endfor %}

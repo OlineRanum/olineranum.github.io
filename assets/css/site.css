@@ -500,3 +500,31 @@ h3.dir + .text p:first-child { margin-top: 10px; }
   .pipe .box { width: 100%; padding: 24px 20px; }
   .pipe .arrow { width: 28px; margin: 8px 0; transform: rotate(90deg); }
 }
+
+/* ==========================================================================
+   News and CV (same 760px column as Research)
+   ========================================================================== */
+.news-year { display: grid; grid-template-columns: 96px 1fr; gap: 24px; padding: 26px 0 18px; border-top: 1px solid var(--rule); }
+.news-year h2 { color: var(--green); font-size: 1.5rem; padding-top: 6px; }
+.news-year ul { list-style: none; margin: 0; padding: 0; }
+.news-year li { display: grid; grid-template-columns: 40px 1fr; gap: 16px; padding: 11px 0; align-items: baseline; }
+.news-year time { color: var(--ink-3); font-size: .9rem; }
+.news-year .links-inline { display: flex; gap: 18px; margin-top: 3px; font-size: .9rem; }
+.news-year strong { font: 600 1.08rem/1.4 var(--serif); }
+.news-year strong a { color: var(--ink); }
+.news-year strong a:hover { color: var(--green-deep); }
+.news-year p { margin: 2px 0 0; color: var(--ink-2); font-size: .96rem; line-height: 1.5; }
+
+.page-research .project { grid-template-columns: 200px 1fr; gap: 28px; padding: 24px 0; }
+.project .pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; }
+.project .with { color: var(--ink-3); font-size: .88rem; }
+.project .with b { font-weight: 600; color: var(--ink-2); }
+.page-research .media { grid-template-columns: 240px 1fr; gap: 32px; }
+.page-research .press { gap: 6px 24px; }
+@media (max-width: 720px) {
+  .news-year { grid-template-columns: 1fr; gap: 4px; }
+  .news-year li { grid-template-columns: 36px 1fr; gap: 4px 12px; }
+  .page-research .media { grid-template-columns: 1fr; gap: 14px; }
+  .page-research .project { grid-template-columns: 1fr; gap: 14px; }
+  .project .pic { max-width: 240px; }
+}
