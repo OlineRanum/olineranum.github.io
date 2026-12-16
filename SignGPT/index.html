@@ -3,133 +3,234 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>SignGPT</title>
-  <link rel="stylesheet" href="style.css"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>SignGPT and the Visual Language Toolkit</title>
+  <meta name="description" content="The Visual Language Toolkit (VLT) makes sign language research easier to start, reproduce and compare. Developed as part of the SignGPT project." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Roboto+Mono&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Page-specific: full-width bands that close a section */
+    .takeaway { padding: 52px 0; background: var(--hero-top); border-bottom: 1px solid var(--accent-border); text-align: center; }
+    .takeaway-label { margin-bottom: 10px; color: var(--accent-dark); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+    .takeaway-text { max-width: 720px; margin: 0 auto; color: var(--hero-ink); font-size: 1.5rem; font-weight: 700; line-height: 1.4; text-wrap: balance; }
+    @media (max-width: 640px) { .takeaway { padding: 36px 0; } .takeaway-text { font-size: 1.25rem; } }
+    .takeaway-more { max-width: 660px; margin: 14px auto 0; color: var(--hero-ink-2); line-height: 1.7; }
+    .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat { padding: 22px 20px; border: 1px solid var(--accent-border); border-radius: 14px; background: #fff; color: var(--text-mid); font-size: 0.9rem; line-height: 1.55; text-align: center; }
+    .stat strong { display: block; margin-bottom: 8px; color: var(--accent); font-size: 2rem; line-height: 1.15; white-space: nowrap; }
+    .stat small { font-size: 1.05rem; }
+    @media (max-width: 640px) { .stat-row { grid-template-columns: 1fr; } }
+    .stat-row + p, .stat-row + figure, .bars + p { margin-top: 28px; }
+    .section .lead-in { margin-bottom: 20px; }
+    .img-grid { grid-template-columns: repeat(4, 1fr); }
+    .img-grid figure img { aspect-ratio: auto; }
+    @media (max-width: 640px) { .img-grid { grid-template-columns: repeat(2, 1fr); } }
+    /* Page-specific: directly labelled bar charts */
+    .bars { margin: 28px 0 0; padding: 24px 28px; border: 1px solid var(--gray-border); border-radius: 14px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .bars h4 { margin-bottom: 4px; font-size: 1rem; }
+    .bars .unit { margin-bottom: 14px; color: var(--text-sec); font-size: 0.85rem; }
+    .bars .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-bottom: 16px; color: var(--text-mid); font-size: 0.87rem; }
+    .bars .key span::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 3px; background: var(--c); vertical-align: -1px; }
+    .bars .grp { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 12px; padding: 9px 0; }
+    .bars .grp + .grp { border-top: 1px solid var(--gray-border); }
+    .bars .name { color: var(--text); font-size: 0.9rem; font-weight: 500; line-height: 1.35; }
+    .bars .set { display: grid; gap: 3px; }
+    .bars .b { display: flex; align-items: center; gap: 8px; color: var(--text); font-size: 0.85rem; line-height: 1; font-variant-numeric: tabular-nums; }
+    .bars .b i { flex: none; height: 14px; width: calc((100% - 52px) * var(--v)); min-width: 2px; border-radius: 0 4px 4px 0; background: var(--c); }
+    @media (max-width: 640px) { .bars { padding: 18px 16px; } .bars .grp { grid-template-columns: 84px 1fr; } }
+    .feature-text a { color: var(--accent); }
+    /* Page-specific: toolkit aims and project summary */
+    .why i { display: block; margin-bottom: 10px; color: var(--accent); font-size: 1.3rem; }
+    .stat.why strong { color: var(--text); font-size: 1.05rem; white-space: normal; }
+    .start-links { margin: 4px 0 24px; }
+    .section pre.bibtex-pre + pre.bibtex-pre { margin-top: 12px; }
+    .about { display: flex; align-items: center; gap: 28px; margin-bottom: 24px; }
+    .about img { flex: none; width: 96px; }
+    .about p { margin: 0; }
+    @media (max-width: 640px) { .about { flex-direction: column; } }
+  </style>
 </head>
 <body>
 
+<!-- Top nav -->
+<nav class="site-nav" aria-label="Site">
+  <a class="nav-home" href="https://olineranum.github.io/"><i class="fas fa-home"></i> Oline Ranum</a>
+  <div class="nav-right">
+    <a href="https://olineranum.github.io/SignLanguageProcessing/">Research</a>
+    <a href="https://olineranum.github.io/blog/">News</a>
+    <a href="https://olineranum.github.io/cv/">CV</a>
+  </div>
+</nav>
+
+<!-- Section nav -->
+<nav class="sec-nav" aria-label="Sections">
+  <a class="sec-link" href="#challenges">Challenges</a>
+  <a class="sec-link" href="#vlt">Toolkit</a>
+  <a class="sec-link" href="#project">Project</a>
+  <a class="sec-link" href="#bibtex">BibTeX</a>
+</nav>
+
 <!-- ── Header ──────────────────────────────────────────────── -->
-<header>
+<header class="hero">
   <div class="container">
-    <img src="../images/blog/publications/signGPT/projectlogo.png" alt="SignGPT logo" style="width:70px;height:auto;margin-bottom:1rem;">
-    <div class="venue">UKRI EPSRC Programme Grant · 2025–2031</div>
-    <h1>SignGPT</h1>
-    <p class="affiliations">University of Surrey &nbsp;·&nbsp; University of Oxford &nbsp;·&nbsp; University College London</p>
+    <div class="conf-badge"><i class="fas fa-cube"></i> Available on PyPI</div>
+    <h1 class="paper-title"><span class="hl">SignGPT</span> and the Visual Language Toolkit</h1>
+    <p class="affil" style="max-width:760px; margin-left:auto; margin-right:auto; text-wrap:balance; line-height:1.7">A joint effort led by the <a href="https://cogvis-cvssp.github.io/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-underline-offset:3px">CogVis Lab</a> (University of Surrey), with the <a href="https://www.robots.ox.ac.uk/~vgg/" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-underline-offset:3px">Visual Geometry Group</a> (University of Oxford) and the <a href="https://www.ucl.ac.uk/brain-sciences/pals/research/deafness-cognition-and-language-research-centre-dcal" target="_blank" rel="noopener" style="color:inherit; text-decoration:underline; text-underline-offset:3px">Deafness, Cognition and Language Research Centre</a> (UCL), as part of the SignGPT project</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="https://sites.google.com/view/signgpt" target="_blank">
-        🌐 SignGPT Project
-      </a>
-      <a class="btn btn-secondary" href="https://olineranum.github.io/">
-        ↩ Back
-      </a>
+      <a class="pill-btn filled" href="https://visual-language-toolkit.readthedocs.io/" target="_blank" rel="noopener"><i class="fas fa-book"></i> Documentation</a>
+      <a class="pill-btn" href="https://pypi.org/project/visual-language-toolkit/" target="_blank" rel="noopener"><i class="fab fa-python"></i> PyPI</a>
+      <a class="pill-btn" href="https://www.sign-lang.uni-hamburg.de/lrec/pub/26026.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Paper</a>
     </div>
   </div>
 </header>
 
-<!-- ── Context banner ──────────────────────────────────────── -->
-<div class="context-banner">
+<section class="context-banner">
   <div class="container">
-    <p>
-      Sign languages are visual, spatial languages with their own grammar, structure, and community. Building AI that truly serves the Deaf community requires moving beyond surface-level translation — towards systems that understand the <strong>full richness of signed communication</strong> and can generate it naturally, bidirectionally, at scale.
-    </p>
-  </div>
-</div>
-
-<!-- ── Project Overview ─────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <h2>Overview</h2>
-    <p>SignGPT is a six-year UKRI EPSRC Programme Grant (2025–2031) bringing together researchers from the University of Surrey, University of Oxford, and University College London to tackle one of the hardest open problems in AI: unconstrained, bidirectional translation between Sign Language and spoken language, focusing on BSL and English. The project spans computer vision, sign linguistics, and machine learning, and is developed in close collaboration with Deaf organisations and community partners.</p>
-    <p>The central goal is to build the first large-scale generative model for sign language — a SignGPT — trained on a dataset larger than anything previously assembled for a signed language. Rather than treating BSL as a derivative of English or reducing it to sequences of isolated signs, the project is designed around the full structure of signed communication: its spatial grammar, simultaneous multi-articulator organisation, and the breadth of variation across Deaf signers. Alongside the core model, the project is developing a Visual Language Toolkit — a suite of open tools for annotation, language learning, and automatic interpretation — intended to serve both the research community and the wider Deaf community directly.</p>
+    <p>Sign languages are natural, visual-spatial languages, each with its own grammar and lexicon. The Visual Language Toolkit (VLT) makes sign language research <strong>easier to start, reproduce and compare</strong>, for linguists, AI engineers and the Deaf community alike.</p>
   </div>
 </section>
 
-<!-- ── Current state of the SLP field ───────────────────────── -->
-<section>
+<section class="section alt" id="challenges">
   <div class="container">
-    <h2>The current state of the SLP field</h2>
-    <p>SLP research has grown rapidly over the last decade, with the field largely concentrating on three primary tasks — recognition, production, and translation — typically operating on video data with gloss annotations or free-text translations as supervision. Sign-to-text translation has commonly been treated as a pipeline problem: recognition feeds into gloss-level representations, which are then translated to spoken language text.</p>
-    <p>More recent work has introduced gloss-free approaches that model sign-to-text mapping end-to-end without gloss intermediaries. However, both paradigms tend to prioritise mapping surface-level manual features to spoken language text, often without capturing the full compositional and multimodal structure of signed communication. Text-to-sign research similarly concentrates on surface-level appearance rather than linguistic composition, and evaluation typically relies on metrics such as BLEU that are poorly suited to the spatial and simultaneous structure of signing. Advancing the field requires rethinking not just the models, but the data, representations, and evaluation criteria that underpin them.</p>
-  </div>
-</section>
-
-<!-- ── Language representation ──────────────────────────────── -->
-<section>
-  <div class="container">
-    <h2>Language representation</h2>
-    <p>SLP datasets largely consist of interpreted broadcasts, social media content, or curated corpora — each with significant limitations. Interpreted signing differs substantially from natural Deaf communication, web-sourced material raises consent and quality concerns, and only around 15% of the BSL Corpus has been annotated at all. Gloss annotations are the dominant supervision signal but are costly, incomplete, and systematically unable to capture productive constructions — pointing, depicting signs, spatial indexing — that are central to sign grammar.</p>
-
-    <figure style="max-width:480px;margin:1.5em auto;">
-      <img src="../images/blog/publications/signGPT/figure6.png" alt="Predicted non-manual articulations — lip movement, head nods, gaze, eye blink" style="width:100%;height:auto;">
-      <figcaption>Non-manual articulations predicted from video: lip movement, head nods, gaze, and eye blinks — grammatically significant in BSL yet absent from gloss-based supervision.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- ── Simultaneity and linear modelling ────────────────────── -->
-<section>
-  <div class="container">
-    <h2>Considering simultaneity, constituent order, and linear modelling paradigms</h2>
-    <p>Sign languages are not strictly linearly ordered — grammatical relations are distributed across space and expressed simultaneously across multiple articulators, rather than encoded one unit at a time. This is a fundamental mismatch with the sequential, token-based modelling paradigms inherited from spoken-language NLP. Linearised intermediate representations such as gloss strings or caption-aligned tokens introduce an information bottleneck that obscures spatial grammar, productive constructions, and flexible constituent ordering. A signed grammatical structure may correspond to multiple different spoken-language sequences, and vice versa — a variability that standard metrics such as BLEU are not designed to capture. Progress will likely require representations that treat simultaneity, space, and cross-articulator alignment as first-class properties rather than edge cases.</p>
-  </div>
-</section>
-
-<!-- ── Beyond the Lexicon ────────────────────────────────────── -->
-<section>
-  <div class="container">
-    <h2>Beyond the lexicon</h2>
-    <p>Non-manual signals — brow raises, eye gaze, mouthings, head movements, body posture — carry grammatical, prosodic, and discourse-level meaning simultaneously across articulators. Despite their fundamental role, most SLP approaches focus on coarse pose and motion, and work that does incorporate non-manual features remains relatively limited. Productive constructions — depicting signs, spatial indexing, classifier constructions — are similarly absent or reduced to coarse categories in gloss-based annotation, despite encoding grammatical information that is not expressible through lexical items alone. Many grammatical functions, including directionality and clause type marking, are conveyed through spatial and articulatory modulation rather than through discrete signs. Without modelling these dimensions, systems risk optimising for lexical recognition while missing the broader structure of the language.</p>
-
-    <div class="fig-row" style="max-width:580px;margin:1.2em auto;">
-      <figure style="flex:1;min-width:0;">
-        <img src="../images/blog/publications/signGPT/figure1.png" alt="Sign segmentation BIO boundary predictions on MeinDGS" style="width:100%;height:auto;">
-        <figcaption>Sign segmentation: BIO boundary predictions on MeinDGS.</figcaption>
-      </figure>
-      <figure style="flex:1;min-width:0;">
-        <img src="../images/blog/publications/signGPT/figure2.png" alt="VLT sign segmenter and sign spotter interface" style="width:100%;height:auto;">
-        <figcaption>Combined segmentation and spotting interface.</figcaption>
-      </figure>
+    <h2 class="section-title">Challenges in the Field</h2>
+    <p>Sign language research has come a long way in recent years, but some fundamental challenges remain:</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-database"></i></div>
+        <div class="feature-text"><strong>Natural data</strong>Many datasets rely on interpreted broadcasts or web video, which differ from everyday Deaf signing. The field needs richer annotations, and stronger benchmarks built on natural signing that can track real progress. This data must be ethically sourced, with informed consent from people who wish to contribute.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chart-simple"></i></div>
+        <div class="feature-text"><strong>Evaluation</strong>Sign language translation is multimodal and low-resource, so it needs different evaluation from large-scale text translation. Text metrics such as BLEU can reward models for exploiting spoken-language patterns rather than understanding signing.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-layer-group"></i></div>
+        <div class="feature-text"><strong>Multi-cue, simultaneous and non-linear language modeling</strong>Signers combine hands, face, gaze and body, often at the same time and with complex temporal dependencies. Space itself is part of the grammar, used to organise discourse, express relationships and depict events. This does not fit the sequential, discrete units that text models are built on.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-shapes"></i></div>
+        <div class="feature-text"><strong>Modeling meaning beyond the lexicon</strong>Sign languages are not purely lexical: in spontaneous signing, approximately 40% of signs can be non-lexical. Depicting signs, pointing and other productive constructions draw on three-dimensional space, iconicity and discourse context, which gloss labels largely leave out.</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-rotate"></i></div>
+        <div class="feature-text"><strong>Access and reproducibility</strong>Models are released separately, each with its own setup and evaluation implementation, and often without their weights. Even with the weights, published results cannot always be reproduced, despite significant effort.</div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ── Towards real-world generalisation ────────────────────── -->
-<section>
+<aside class="takeaway">
   <div class="container">
-    <h2>Towards real-world generalisation</h2>
-    <p>Real-world applicability requires moving towards fluent, ethically sourced, Deaf-produced conversational data — supported by scalable annotation tooling. Progress depends on modelling and evaluation approaches that reflect the multimodal, spatial, and simultaneous nature of sign language, enabling systems to handle signer variation and the full range of structures found in natural signing, rather than features optimised for broadcast-derived benchmarks.</p>
+    <p class="takeaway-label">Takeaway</p>
+    <p class="takeaway-text">Progress needs better data, representations and evaluation, and shared tools that unify efforts and lower the threshold for meaningful contributions.</p>
+  </div>
+</aside>
+
+<section class="section" id="vlt">
+  <div class="container">
+    <h2 class="section-title">The Visual Language Toolkit</h2>
+    <p class="lead-in">We built VLT to help with some of these challenges. It brings existing sign language models, data processing pipelines and metrics together in one Python package: how we treat the data, extract features, run models and evaluate them. The aim is that each researcher does not have to rebuild the same foundations.</p>
+    <div class="stat-row">
+      <div class="stat why"><i class="fas fa-door-open"></i><strong>Easier to start</strong>Run existing models with a single command or a few lines of Python.</div>
+      <div class="stat why"><i class="fas fa-recycle"></i><strong>Less repeated work</strong>Pose extraction and other common steps are ready to use, with the same interface throughout.</div>
+      <div class="stat why"><i class="fas fa-scale-balanced"></i><strong>Shared evaluation</strong>Everyone can compute the same metrics in the same way.</div>
+    </div>
+
+    <h3 class="method-sub">What it can do today</h3>
+    <p>VLT is under active development, and we are continuing to expand it. This is what is in place so far:</p>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-person"></i></div>
+        <div class="feature-text"><strong>Pose in 3D</strong>Reconstructs hands, body and face from ordinary video. <a href="https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/extraction/" target="_blank" rel="noopener">Pose extraction</a></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-scissors"></i></div>
+        <div class="feature-text"><strong>Sign segmentation</strong>Finds where each sign starts and ends in continuous signing. <a href="https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/segmentation/" target="_blank" rel="noopener">Segmentation</a></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-magnifying-glass"></i></div>
+        <div class="feature-text"><strong>Dictionary matching</strong>Suggests the closest dictionary signs for a single clip or for each segment of a longer recording. <a href="https://visual-language-toolkit.readthedocs.io/en/latest/concepts/sign-matching/" target="_blank" rel="noopener">Sign matching</a></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-hand-point-up"></i></div>
+        <div class="feature-text"><strong>Non-lexical signs</strong>Under development. Currently implemented for pointing signs, in British and German Sign Language. <a href="https://visual-language-toolkit.readthedocs.io/en/latest/api/indexing/" target="_blank" rel="noopener">Index detection</a> &middot; Related research: <a href="https://olineranum.github.io/WhatsThePoint/">What&rsquo;s the Point?</a></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-face-smile"></i></div>
+        <div class="feature-text"><strong>Non-manual signals</strong>Detects blinks, head movement, mouth movement, eyebrows, gaze and squints. This part is still experimental. <a href="https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/nms/" target="_blank" rel="noopener">Non-manual signals</a></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-chart-simple"></i></div>
+        <div class="feature-text"><strong>Evaluation</strong>Standard metrics for translation, sign production and segmentation in one place, so that results are easier to compare. <a href="https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/metrics/" target="_blank" rel="noopener">Metrics</a> &middot; Related research: <a href="https://olineranum.github.io/beyondBLEU/">Beyond BLEU</a></div>
+      </div>
+    </div>
+    <p>It also includes loaders for seven sign language datasets, including BOBSL, the BSL Corpus, How2Sign and Phoenix-2014T, and can export results to <a href="https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/elan/" target="_blank" rel="noopener">ELAN</a>, JSON and CSV.</p>
+
+    <h3 class="method-sub">Get started</h3>
+    <p>The documentation covers installation, tutorials and the full list of features. The code is on GitHub, where contributions are welcome.</p>
+    <div class="btn-row start-links">
+      <a class="pill-btn" href="https://visual-language-toolkit.readthedocs.io/" target="_blank" rel="noopener"><i class="fas fa-book"></i> Documentation</a>
+      <a class="pill-btn" href="https://visual-language-toolkit.readthedocs.io/en/latest/getting-started/installation/" target="_blank" rel="noopener"><i class="fas fa-download"></i> Installation guide</a>
+      <a class="pill-btn" href="https://visual-language-toolkit.readthedocs.io/en/latest/tutorials/full_pipeline/" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Tutorial</a>
+      <a class="pill-btn" href="https://github.com/cogvis-cvssp/visual-language-toolkit" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+    </div>
+    <p><strong>Quick start.</strong> This small example extracts body and hand keypoints from a video with MediaPipe. It runs on an ordinary computer, without a GPU.</p>
+    <pre class="bibtex-pre"><code>pip install "visual-language-toolkit[mediapipe]"</code></pre>
+    <pre class="bibtex-pre"><code>from vlt.extraction.mediapipe import MediaPipeExtractor
+
+with MediaPipeExtractor() as ext:
+    ext.load_model()
+    ext.extract_from_video("video.mp4", "poses.h5")</code></pre>
+    <p style="margin-top:16px">The more detailed 3D models for hands, body and face are larger, work best on a GPU and need a free registration with their authors. The installation guide explains how to add them. VLT is free for non-commercial use.</p>
   </div>
 </section>
 
-<!-- ── Visual Language Toolkit ──────────────────────────────── -->
-<section>
+<section class="section alt" id="project">
   <div class="container">
-    <h2>Visual Language Toolkit</h2>
-    <p>To address these challenges, the project is developing the <strong>Visual Language Toolkit (VLT)</strong> — a modular suite of semi-automatic annotation tools designed to scale corpus development while preserving linguistic principles. Early tools cover sign segmentation, sign spotting, non-manual feature tracking, and 3D signer reconstruction, all designed for interoperability with ELAN. The VLT is under active early development and will be released as open-source software. Beyond annotation, planned capabilities include interfaces to large language models, sign language learning tools, and conversational applications — though the scope will evolve as the project matures.</p>
-
-    <figure style="max-width:420px;margin:1.5em auto;">
-      <img src="../images/blog/publications/signGPT/figure5.png" alt="Signer re-skinning using SMPL body meshes and Gaussian splatting" style="width:100%;height:auto;">
-      <figcaption>Signer anonymisation and avatar driving via SMPL mesh reconstruction and Gaussian splatting.</figcaption>
-    </figure>
+    <h2 class="section-title">Part of the SignGPT Project</h2>
+    <div class="about">
+      <img src="../images/blog/publications/signGPT/projectlogo.png" alt="SignGPT logo" />
+      <p>SignGPT aims to build a large-scale generative model that translates between British Sign Language and English, in both directions, in close collaboration with the Deaf community. VLT is how we share the tools developed along the way. <a href="https://sites.google.com/view/signgpt" target="_blank" rel="noopener">Visit the project website</a>.</p>
+    </div>
+    <div class="stat-row">
+      <div class="stat"><strong>2025&ndash;2031</strong>UKRI EPSRC Programme Grant</div>
+      <div class="stat"><strong>3 <small>universities</small></strong>University of Surrey, University of Oxford and University College London</div>
+      <div class="stat"><strong>BSL &harr; English</strong>translation in both directions</div>
+    </div>
   </div>
 </section>
 
-<!-- ── Publications ─────────────────────────────────────────── -->
-<section>
+<section class="section" id="bibtex">
   <div class="container">
-    <h2>Publications</h2>
-    <p>Brown, M., Ranum, O., Fish, E., Proctor, H., Woll, B., Bowden, R., &amp; Cormier, K. (2026). <em>SignGPT and the Visual Language Toolkit.</em> 12th Workshop on the Representation and Processing of Sign Languages: Language in Motion, LREC 2026, Palma de Mallorca, Spain. &nbsp;<a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/26026.pdf" target="_blank">📄 Paper (PDF)</a></p>
+    <h2 class="section-title">Paper and Citation</h2>
+    <p>Our LREC 2026 workshop paper introduces the project and the early plans for the toolkit. For what VLT can do today, see the <a href="https://visual-language-toolkit.readthedocs.io/" target="_blank" rel="noopener">documentation</a>.</p>
+    <p>Brown, M., Ranum, O., Fish, E., Proctor, H., Woll, B., Bowden, R., &amp; Cormier, K. (2026). <em>SignGPT and the Visual Language Toolkit</em>. 12th Workshop on the Representation and Processing of Sign Languages, LREC 2026, pp. 51&ndash;60. <a href="https://www.sign-lang.uni-hamburg.de/lrec/pub/26026.pdf" target="_blank" rel="noopener">PDF</a></p>
+    <pre class="bibtex-pre"><code id="bibtex-code">@inproceedings{brown2026signgpt,
+  author    = {Brown, Matt and Ranum, Oline and Fish, Edward and Proctor, Heidi and
+               Woll, Bencie and Bowden, Richard and Cormier, Kearsy},
+  title     = {{SignGPT} and the {Visual} {Language} {Toolkit}},
+  booktitle = {Proceedings of the {LREC2026} 12th Workshop on the Representation and
+               Processing of Sign Languages: Language in Motion},
+  year      = {2026}
+}</code></pre>
+    <button class="copy-btn" id="copy-bibtex" type="button"><i class="fas fa-copy"></i> Copy BibTeX</button>
   </div>
 </section>
 
-<!-- ── Footer ──────────────────────────────────────────────── -->
-<footer>
+<footer class="site-footer">
   <div class="container">
-    <p>Centre for Vision, Speech and Signal Processing, University of Surrey &nbsp;·&nbsp; University College London &nbsp;·&nbsp; 2026</p>
+    <p>Centre for Vision, Speech and Signal Processing, University of Surrey &nbsp;·&nbsp; University of Oxford &nbsp;·&nbsp; University College London &nbsp;·&nbsp; 2026</p>
+    <p>
+      Page template adapted from <a href="https://cogvis-cvssp.github.io/">CogVis Lab</a>
+      and <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a>
+      &nbsp;&middot;&nbsp; <a href="https://olineranum.github.io/">Oline Ranum</a>
+    </p>
   </div>
 </footer>
 
+<script src="page.js"></script>
 </body>
 </html>
