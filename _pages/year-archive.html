@@ -14,8 +14,8 @@ redirect_from:
 {% assign news = site.data.small_news | sort: "date" | reverse %}
 {% assign years = news | group_by_exp: "item", "item.date | slice: 0, 4" %}
 {% for year in years %}
-<section class="news-year">
-  <h2>{{ year.name }}</h2>
+<details class="news-year"{% if forloop.index <= 2 %} open{% endif %}>
+  <summary><h2>{{ year.name }}</h2></summary>
   <ul>
     {% for item in year.items %}
       {% assign first = item.url | slice: 0, 1 %}
@@ -29,5 +29,5 @@ redirect_from:
               </li>
     {% endfor %}
   </ul>
-</section>
+</details>
 {% endfor %}
