@@ -127,6 +127,11 @@ include:
   - _pages
   - files
 exclude:
+  - private
+  - CONTRIBUTING.md
+  - CHANGELOG.md
+  - README.md
+  - posts_in_preparation
   - files/favourite_photos # full-size originals; the site uses images/photos/cover
   - make_cover_photos.py
   - "*.sublime-project"
@@ -181,16 +186,7 @@ kramdown:
 
 # Collections
 collections:
-  teaching:
-    output: true
-    permalink: /:collection/:path/
   publications:
-    output: true
-    permalink: /:collection/:path/
-  portfolio:
-    output: true
-    permalink: /:collection/:path/
-  talks:
     output: true
     permalink: /:collection/:path/
 

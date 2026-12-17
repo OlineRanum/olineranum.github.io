@@ -556,7 +556,18 @@ h3.dir + .text p:first-child { margin-top: 10px; }
   .start dl { grid-template-columns: 1fr; gap: 2px; }
   .start dd { margin-bottom: 16px; }
 }
-.intro .question { font: italic 400 1.5rem/1.4 var(--serif); color: var(--green-deep); margin: 20px 0; max-width: 26em; text-wrap: balance; }
 /* Home text runs to the right edge of the cover photo */
 @media (min-width: 721px) { .hero { padding-right: 0; } }
 .intro p { max-width: none; text-wrap: pretty; }
+
+/* Publications */
+.pub-year { display: grid; grid-template-columns: 96px 1fr; gap: 24px; padding: 22px 0 12px; border-top: 1px solid var(--rule); }
+.pub-year h2 { color: var(--green); font-size: 1.5rem; padding-top: 4px; }
+.pub-year ul { list-style: none; margin: 0; padding: 0; }
+.pub-year li { padding: 6px 0 14px; }
+.pub-year strong { font: 600 1.08rem/1.4 var(--serif); }
+.pub-year strong a { color: var(--ink); }
+.pub-year strong a:hover { color: var(--green-deep); }
+.pub-year span { display: block; color: var(--ink-2); font-size: .95rem; line-height: 1.5; }
+.pub-year span + span { color: var(--ink-3); }
+@media (max-width: 720px) { .pub-year { grid-template-columns: 1fr; gap: 4px; } }

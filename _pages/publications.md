@@ -1,16 +1,20 @@
 ---
-layout: archive
+layout: research
 title: "Publications"
 permalink: /publications/
-author_profile: true
+description: "Publications by Oline Ranum on sign language recognition, translation, data and evaluation."
 ---
 
-{% if author.googlescholar %}
-  You can also find my articles on <u><a href="{{author.googlescholar}}">my Google Scholar profile</a>.</u>
-{% endif %}
-
 {% include base_path %}
-
-{% for post in site.publications reversed %}
-  {% include archive-single.html %}
+{% assign pubs = site.publications | sort: "date" | reverse %}
+{% assign years = pubs | group_by_exp: "p", "p.date | date: '%Y'" %}
+{% for year in years %}
+<section class="pub-year">
+<h2>{{ year.name }}</h2>
+<ul>
+{% for p in year.items %}<li><strong><a href="{{ p.paperurl }}">{{ p.title | escape }}</a></strong><span>{{ p.authors }}</span><span>{{ p.venue }}</span></li>
+{% endfor %}</ul>
+</section>
 {% endfor %}
+
+<p class="thanks">Also on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>

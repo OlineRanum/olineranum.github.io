@@ -5,6 +5,7 @@ permalink: /publication/2026-06-17-backtranslation2
 excerpt: 'A linguistically grounded, agentic evaluation metric for text-to-sign translation that scores grammatical correctness, phonological accuracy, motion fluency, and generation fidelity, evaluated on a BSL dataset rated in a human rater study.'
 date: 2026-06-17
 venue: 'ECCV 2026'
+authors: "Cory, Ivashechkin, Sahin, Ranum, Low, Fish, Pelykh, Mercanoglu Sincan, Bowden"
 paperurl: 'https://arxiv.org/pdf/2606.28673'
 citation: 'Cory, O., Ivashechkin, M., Sahin, K., Ranum, O., Low, J., Fish, E., Pelykh, A., Mercanoglu Sincan, O., Bowden, R. (2026). &quot;BackTranslation2.0: A Linguistically Motivated Metric to Assess Sign Language Production.&quot; <i>ECCV 2026</i>.'
 ---
