@@ -10,7 +10,6 @@ permalink: /sitemap/
 <ul>
 {% for l in site.data.navigation.main %}<li><a href="{{ base_path }}{{ l.url }}">{{ l.title }}</a></li>
 {% endfor %}<li><a href="{{ base_path }}/publications/">Publications</a></li>
-<li><a href="{{ base_path }}/terms/">Terms and privacy</a></li>
 </ul>
 <h2>Projects</h2>
 <ul>
